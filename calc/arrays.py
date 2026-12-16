@@ -39,3 +39,9 @@ def binary_search(massive, target):
         else:
             right = mid - 1
     return None
+
+def shuffle(massive, seed=None):
+    rng = random.Random(seed)
+    for i in range(len(massive) - 1, 0, -1):
+        j = rng.randint(0, i)
+        massive[i], massive[j] = massive[j], massive[i]

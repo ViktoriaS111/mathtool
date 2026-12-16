@@ -51,4 +51,16 @@ def set_parser():
     search.add_argument('-v', '--value', type=int, required=True, help='искомое целое число, модуль не больше 1000')
     search.add_argument('-i', '--input', help='файл с массивом по возрастанию')
 
+    #select
+    select = commands.add_parser("select", help='поиск статистики', allow_abbrev=False)
+    select.add_argument('-k', '--rank', type=int, required=True, help='номер статистики, целое число от 1 до длины массива')
+    select.add_argument('-i', '--input', help='файл с массивом')
+    select.add_argument('--seed', type=int, help='начальное значение генератора, целое число')
+
+    #shuffle
+    shuffle = commands.add_parser("shuffle", help='перемешивание массива', allow_abbrev=False)
+    shuffle.add_argument('-i', '--input', help='файл с массивом')
+    shuffle.add_argument('--seed', type=int, help='начальное значение генератора, целое число')
+    shuffle.add_argument('-o', '--output', help='файл для отсортированного массива')
+
     return parser

@@ -1,10 +1,12 @@
 import sys
+
+import calc.arrays
 import cli
 from calc.equation import prepare_solve
 from calc.stats import stats
 from calc.series import series
 from calc.integrate import proverka_and_intgrt
-from calc import arrays, sorting
+from calc import arrays, sorting, selection
 import time
 
 def read_massive(path):
@@ -82,6 +84,18 @@ def handle_search(args):
     print(f'Значение {args.value} имеет элемент с индексом {index + 1}')
     return 0
 
+def handle_select(args):
+    val = read_massive(args.input)
+    res = selection.statistic(val, args.rank, args.seed)
+    print('Порядковая статистика:', res)
+    return 0
+
+def handle_shuffle(args):
+    val = read_massive(args.input)
+    mesure('shuffle', calc.arrays.shuffle, [val, args.seed])
+    write_massive(val, args.output)
+    return 0
+
 def main(argv):
     parser = cli.set_parser()
     args = parser.parse_args(argv)
@@ -96,7 +110,9 @@ def main(argv):
     "integrate": proverka_and_intgrt,
     "fill": handle_fill,
     "sort": handle_sort,
-    "search": handle_search
+    "search": handle_search,
+    "select": handle_select,
+    "shuffle": handle_shuffle
     }
 
     try:
